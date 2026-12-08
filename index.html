@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❖ Obsidian Box ❖ | طلب مباشر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --card-bg: #141418;
+      --gold: #d4af37;
+      --gold-light: #f3d77a;
+      --text-main: #f5f5f7;
+      --text-muted: #a1a1aa;
+      --border-color: rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b1812 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid var(--border-color);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .offer-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .price-label {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .price-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .features {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e4e4e7;
+    }
+
+    .features li span.icon {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .form-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #d4d4d8;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0d0d10;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .summary-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 16px 0;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-box strong {
+      color: var(--gold-light);
+      font-size: 17px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold) 0%, #b88d1e 100%);
+      color: #0b0b0d;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-header">
+      <div class="badge">إصدار خاص • كمية محدودة</div>
+      <h1>❖ Obsidian Box ❖</h1>
+      <p class="subtitle">عطر بتركيبة خاصة وفخامة استثنائية مصمم ليترك حضوراً لا يُنسى</p>
+    </div>
+
+    <div class="offer-card">
+      <div class="price-row">
+        <span class="price-label">سعر البكج الكامل</span>
+        <span class="price-value">30,000 د.ع</span>
+      </div>
+      <ul class="features">
+        <li><span class="icon">✦</span> عطر Obsidian Box بتركيبة خاصة وثبات عالٍ</li>
+        <li><span class="icon">✦</span> علبة هدايا مخملية فاخرة</li>
+        <li><span class="icon">✦</span> تستر جيب مجاني مع كل طلب</li>
+        <li><span class="icon">✦</span> الدفع عند الاستلام لجميع المحافظات</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <div class="form-title">أدخل معلوماتك لتثبيت الطلب</div>
+      <div id="errorMsg" class="error-msg">يرجى ملء الاسم ورقم الهاتف والمحافظة والعنوان بشكل صحيح.</div>
+
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="fullName">الاسم الكامل *</label>
+          <input type="text" id="fullName" placeholder="مثال: علي محمد" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">رقم الهاتف (يفضل واتساب) *</label>
+          <input type="tel" id="phone" placeholder="07XXXXXXXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="governorate">المحافظة *</label>
+          <select id="governorate" required>
+            <option value="">اختر المحافظة...</option>
+            <option value="بغداد">بغداد</option>
+            <option value="النجف">النجف</option>
+            <option value="كربلاء">كربلاء</option>
+            <option value="البصرة">البصرة</option>
+            <option value="بابل">بابل</option>
+            <option value="ذي قار">ذي قار</option>
+            <option value="القادسية (الديوانية)">القادسية (الديوانية)</option>
+            <option value="المثنى">المثنى</option>
+            <option value="ميسان">ميسان</option>
+            <option value="واسط">واسط</option>
+            <option value="ديالى">ديالى</option>
+            <option value="الأنبار">الأنبار</option>
+            <option value="صلاح الدين">صلاح الدين</option>
+            <option value="نينوى">نينوى</option>
+            <option value="كركوك">كركوك</option>
+            <option value="أربيل">أربيل</option>
+            <option value="السليمانية">السليمانية</option>
+            <option value="دهوك">دهوك</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="address">العنوان التفصيلي وأقرب نقطة دالة *</label>
+          <textarea id="address" rows="2" placeholder="المنطقة / الحي / أقرب نقطة دالة" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">الكمية المطلوبة</label>
+          <select id="quantity">
+            <option value="1">1 بكج — 30,000 د.ع</option>
+            <option value="2">2 بكج — 60,000 د.ع</option>
+            <option value="3">3 بكجات — 90,000 د.ع</option>
+          </select>
+        </div>
+
+        <div class="summary-box">
+          <span>المجموع (قبل التوصيل):</span>
+          <strong id="totalPrice">30,000 د.ع</strong>
+        </div>
+
+        <button type="submit" class="submit-btn">إرسال الطلب عبر واتساب ➔</button>
+        <p class="note">سيتم تحويلك مباشرة إلى واتساب لإرسال تفاصيل طلبك وتأكيده فوراً</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "9647880005036";
+    const UNIT_PRICE = 30000;
+
+    const quantitySelect = document.getElementById("quantity");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const orderForm = document.getElementById("orderForm");
+    const errorMsg = document.getElementById("errorMsg");
+
+    quantitySelect.addEventListener("change", () => {
+      const qty = parseInt(quantitySelect.value, 10) || 1;
+      const total = qty * UNIT_PRICE;
+      totalPriceEl.textContent = total.toLocaleString("en-US") + " د.ع";
+    });
+
+    orderForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const governorate = document.getElementById("governorate").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const qty = parseInt(quantitySelect.value, 10) || 1;
+      const total = (qty * UNIT_PRICE).toLocaleString("en-US");
+
+      if (!fullName || !phone || !governorate || !address) {
+        errorMsg.style.display = "block";
+        return;
+      }
+      errorMsg.style.display = "none";
+
+      const message =
+        `طلب جديد - ❖ Obsidian Box ❖\n` +
+        `------------------------\n` +
+        `الاسم: ${fullName}\n` +
+        `الهاتف: ${phone}\n` +
+        `المحافظة: ${governorate}\n` +
+        `العنوان: ${address}\n` +
+        `الكمية: ${qty} بكج\n` +
+        `المبلغ: ${total} دينار عراقي (+ التوصيل)\n` +
+        `------------------------\n` +
+        `يرجى تأكيد الطلب.`;
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.location.href = whatsappUrl;
+    });
+  </script>
+</body>
+</html>
